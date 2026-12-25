@@ -1,4 +1,16 @@
-export default function Input({ placeholder, type = "text", onChange }: any) {
+import type { ChangeEventHandler, HTMLInputTypeAttribute } from "react";
+
+type InputProps = {
+  placeholder?: string;
+  type?: HTMLInputTypeAttribute;
+  onChange?: ChangeEventHandler<HTMLInputElement>;
+};
+
+export default function Input({
+  placeholder,
+  type = "text",
+  onChange,
+}: InputProps) {
     return (
       <input
         type={type}

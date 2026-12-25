@@ -31,8 +31,8 @@ COST_TRACKING_ENABLED = True
 class BudgetStatus(str, Enum):
     """Token budget status for a tenant."""
 
-    HEALTHY = "healthy"  # Under 70% of monthly budget
-    WARNING = "warning"  # 70-90% of monthly budget
+    HEALTHY = "healthy"  # Under 60% of monthly budget
+    WARNING = "warning"  # 60-90% of monthly budget
     CRITICAL = "critical"  # 90-100% of monthly budget
     EXCEEDED = "exceeded"  # Over monthly budget limit
 
@@ -329,7 +329,7 @@ def _get_budget_status(tokens_used: int, monthly_limit: int) -> BudgetStatus:
         return BudgetStatus.EXCEEDED
     elif usage_percentage >= 90:
         return BudgetStatus.CRITICAL
-    elif usage_percentage >= 70:
+    elif usage_percentage >= 60:
         return BudgetStatus.WARNING
     else:
         return BudgetStatus.HEALTHY

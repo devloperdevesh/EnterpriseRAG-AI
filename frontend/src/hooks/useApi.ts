@@ -1,9 +1,11 @@
 import { useState } from "react";
 
-export function useApi(fn: any) {
+export function useApi<TArgs extends unknown[], TResult>(
+  fn: (...args: TArgs) => Promise<TResult> | TResult,
+) {
   const [loading, setLoading] = useState(false);
 
-  const call = async (...args: any) => {
+  const call = async (...args: TArgs): Promise<TResult> => {
     setLoading(true);
     try {
       const res = await fn(...args);
