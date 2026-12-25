@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import { api } from "../api/client";
+import axios from "axios";
 
 import "../styles/pages/auth.css";
 
@@ -37,10 +38,15 @@ export default function Signup() {
       });
 
       setMessage(res.data.message || "Account created successfully");
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const detail = axios.isAxiosError<{
+        detail?: string | Array<{ msg?: string }>;
+      }>(err)
+        ? err.response?.data?.detail
+        : undefined;
       const msg =
-        err.response?.data?.detail?.[0]?.msg ||
-        err.response?.data?.detail ||
+        (Array.isArray(detail) ? detail[0]?.msg : undefined) ||
+        (typeof detail === "string" ? detail : undefined) ||
         "Signup failed";
 
       setMessage(String(msg));

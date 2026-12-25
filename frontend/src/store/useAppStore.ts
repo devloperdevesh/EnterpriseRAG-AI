@@ -1,8 +1,13 @@
 import { create } from "zustand";
 
+type AppUser = {
+  name?: string;
+  email?: string;
+};
+
 type AppState = {
-  user: any;
-  setUser: (user: any) => void;
+  user: AppUser | null;
+  setUser: (user: AppUser | null) => void;
 
   sidebarOpen: boolean;
   toggleSidebar: () => void;

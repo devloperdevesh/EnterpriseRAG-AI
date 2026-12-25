@@ -1,4 +1,19 @@
-export default function ChatHistory({ chats, open, onClose }: any) {
+type Chat = {
+  question: string;
+  answer: string;
+};
+
+type ChatHistoryProps = {
+  chats: Chat[];
+  open: boolean;
+  onClose: () => void;
+};
+
+export default function ChatHistory({
+  chats,
+  open,
+  onClose,
+}: ChatHistoryProps) {
   return (
     <>
       {/* Overlay */}
@@ -17,7 +32,7 @@ export default function ChatHistory({ chats, open, onClose }: any) {
           <p style={{ fontSize: 13 }}>No chats yet</p>
         )}
 
-        {chats.map((chat: any, idx: number) => (
+        {chats.map((chat, idx) => (
           <div key={idx} style={{ marginBottom: 18 }}>
 
             {/* Question Bubble */}

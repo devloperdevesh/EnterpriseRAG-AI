@@ -2,5 +2,7 @@
 -r requirements.txt
 
 pytest
+pytest-asyncio
+httpx2
 ruff
 fakeredis   # in-memory Redis for hermetic query-history tests

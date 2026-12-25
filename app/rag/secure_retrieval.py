@@ -12,7 +12,6 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Any, Optional
 
-from app.core.security import get_user_permissions
 
 
 class AccessLevel(str, Enum):
